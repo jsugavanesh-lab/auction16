@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Services | Browse Auctions</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="shadow-sm sticky-top bg-white">
+<nav class="navbar navbar-expand-lg container">
+  <a class="navbar-brand fw-bold text-primary" href="index.html">
+    <i class="bi bi-hammer"></i> AuctionServices
+  </a>
+
+  <button class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+    <i class="bi bi-list"></i>
+  </button>
+
+  <!-- Mobile Menu -->
+  <div class="offcanvas offcanvas-start" id="mobileMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title text-primary">
+        <i class="bi bi-list"></i> Menu
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html" data-bs-dismiss="offcanvas">
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html" data-bs-dismiss="offcanvas">
+            <span>About</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="services.html" data-bs-dismiss="offcanvas">
+            <span>Services</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="blog.html" data-bs-dismiss="offcanvas">
+            <span>Blog</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html" data-bs-dismiss="offcanvas">
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+      
+      <hr class="my-3">
+      
+      <div class="d-flex flex-column gap-2">
+        <a href="login.html" class="btn btn-primary w-100" data-bs-dismiss="offcanvas">
+          <span>Login</span>
+        </a>
+        <a href="register.html" class="btn btn-primary w-100" data-bs-dismiss="offcanvas">
+          <span>Sign Up</span>
+        </a>
+        <button id="mobileThemeToggle" class="btn btn-outline-secondary w-100">
+          <span>Toggle Theme</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+      <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="ms-3">
+      <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Signup</a>
+      <button id="themeToggle" class="btn btn-outline-secondary btn-sm">
+        Toggle Theme
+      </button>
+    </div>
+  </div>
+</nav>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="py-5">
+<div class="container">
+
+<!-- Search and Filter Section -->
+<section class="mb-5">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="input-group">
+        <input type="text" class="form-control" id="searchInput" placeholder="Search for auctions...">
+        <button class="btn btn-primary" onclick="searchAuctions(document.getElementById('searchInput').value)">
+          <i class="bi bi-search"></i> Search
+        </button>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" id="categoryFilter" onchange="filterAuctions(this.value, '', '')">
+        <option value="">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="art">Art & Collectibles</option>
+        <option value="fashion">Fashion</option>
+        <option value="antiques">Antiques</option>
+        <option value="vehicles">Vehicles</option>
+        <option value="real-estate">Real Estate</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="row mt-3">
+    <div class="col-md-4">
+      <select class="form-select" id="priceFilter" onchange="filterAuctions('', this.value, '')">
+        <option value="">Any Price</option>
+        <option value="0-100">Under $100</option>
+        <option value="100-500">$100 - $500</option>
+        <option value="500-1000">$500 - $1,000</option>
+        <option value="1000-5000">$1,000 - $5,000</option>
+        <option value="5000+">Over $5,000</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" id="sortFilter" onchange="filterAuctions('', '', this.value)">
+        <option value="">Sort By</option>
+        <option value="ending-soon">Ending Soon</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="most-bids">Most Bids</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+        <i class="bi bi-arrow-clockwise"></i> Reset Filters
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Auctions -->
+<section class="mb-5">
+  <h3 class="mb-4">Featured Auctions</h3>
+  <div class="row" id="featuredAuctions">
+    <div class="col-md-4 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/736x/62/3f/66/623f6684b27928f7b8b5f97bc88e03a2.jpg" class="card-img-top" alt="vintage camera collection"> 
+        <div class="card-body">
+          <h5 class="card-title">Vintage Camera Collection</h5>
+          <p class="text-muted small">Seller: John Doe</p>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="h4 text-primary">$450</span>
+            <span class="badge bg-success">12 Bids</span>
+          </div>
+          <div class="timer mb-3" id="auction1">2d 14h 23m 15s</div>
+          <button class="btn btn-primary w-100" onclick="placeBid('auction1', 450)">
+            <i class="bi bi-gavel"></i> Place Bid
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/736x/67/c2/fb/67c2fb0c8dbf32925636c14827fc0cc1.jpg" class="card-img-top" alt="Antique Watch">
+        <div class="card-body">
+          <h5 class="card-title">Antique Pocket Watch</h5>
+          <p class="text-muted small">Seller: Jane Smith</p>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="h4 text-primary">$1,200</span>
+            <span class="badge bg-warning">8 Bids</span>
+          </div>
+          <div class="timer mb-3" id="auction2">5h 45m 30s</div>
+          <button class="btn btn-primary w-100" onclick="placeBid('auction2', 1200)">
+            <i class="bi bi-gavel"></i> Place Bid
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/1200x/a5/8f/eb/a58feb55dcb0b1277f91c1901c8e7ec7.jpg" class="card-img-top" alt="Modern Art">
+        <div class="card-body">
+          <h5 class="card-title">Modern Abstract Art</h5>
+          <p class="text-muted small">Seller: Bob Wilson</p>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="h4 text-primary">$3,500</span>
+            <span class="badge bg-info">15 Bids</span>
+          </div>
+          <div class="timer mb-3" id="auction3">1d 8h 12m 45s</div>
+          <button class="btn btn-primary w-100" onclick="placeBid('auction3', 3500)">
+            <i class="bi bi-gavel"></i> Place Bid
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- All Auctions -->
+<section>
+  <h3 class="mb-4">All Active Auctions</h3>
+  <div class="row" id="allAuctions">
+    <div class="col-md-3 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/736x/c6/93/99/c69399bfc8c7c141881be122726312ae.jpg" class="card-img-top" alt="Laptop">
+        <div class="card-body">
+          <h6 class="card-title">MacBook Pro 2020</h6>
+          <p class="text-muted small">Electronics</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h5 text-primary">$850</span>
+            <span class="badge bg-secondary">3 Bids</span>
+          </div>
+          <small class="text-muted">Ends in 2 days</small>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/1200x/b1/29/f6/b129f69309638fda34b7da2ebbfce83a.jpg" class="card-img-top" alt="Painting">
+        <div class="card-body">
+          <h6 class="card-title">Oil Painting Landscape</h6>
+          <p class="text-muted small">Art</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h5 text-primary">$650</span>
+            <span class="badge bg-secondary">7 Bids</span>
+          </div>
+          <small class="text-muted">Ends in 6 hours</small>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/736x/3e/e0/25/3ee025cd3a8821d1dc25ab0d1b46e26b.jpg" class="card-img-top" alt="Jewelry">
+        <div class="card-body">
+          <h6 class="card-title">Diamond Necklace</h6>
+          <p class="text-muted small">Jewelry</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h5 text-primary">$2,100</span>
+            <span class="badge bg-secondary">11 Bids</span>
+          </div>
+          <small class="text-muted">Ends in 1 day</small>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+      <div class="card auction-card">
+        <img src="https://i.pinimg.com/736x/d0/66/1d/d0661dada4492d406b96ca0e4f22e070.jpg" class="card-img-top" alt="Vintage">
+        <div class="card-body">
+          <h6 class="card-title">Vintage Radio</h6>
+          <p class="text-muted small">Antiques</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="h5 text-primary">$320</span>
+            <span class="badge bg-secondary">5 Bids</span>
+          </div>
+          <small class="text-muted">Ends in 3 days</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pagination -->
+<nav aria-label="Auction pagination" class="mt-5">
+  <div class="d-flex justify-content-center align-items-center gap-3">
+    <button class="btn-pagination-prev" id="prevButton" disabled>
+      <i class="bi bi-chevron-left"></i>
+      <span>Previous</span>
+    </button>
+    
+    <div class="pagination-numbers">
+      <button class="btn-pagination-number active" data-page="1">1</button>
+      <button class="btn-pagination-number" data-page="2">2</button>
+      <button class="btn-pagination-number" data-page="3">3</button>
+    </div>
+    
+    <button class="btn-pagination-next" id="nextButton">
+      <span>Next</span>
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+  
+  <div class="text-center mt-3">
+    <span class="pagination-info">Page <span id="currentPageInfo">1</span> of <span id="totalPagesInfo">3</span></span>
+  </div>
+</nav>
+
+</div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white pt-5">
+<div class="container">
+<div class="row">
+
+<div class="col-md-3">
+  <h5>AuctionServices</h5>
+  <p>Modern Auction Marketplace</p>
+  <i class="bi bi-facebook"></i>
+  <i class="bi bi-twitter"></i>
+</div>
+
+<div class="col-md-3">
+  <h6>Company</h6>
+  <ul class="list-unstyled">
+    <li><a href="about.html" class="text-white">About</a></li>
+    <li><a href="pricing.html" class="text-white">Pricing</a></li>
+  </ul>
+</div>
+
+<div class="col-md-3">
+  <h6>Support</h6>
+  <ul class="list-unstyled">
+    <li><a href="contact.html" class="text-white">Contact</a></li>
+    <li><a href="404.html" class="text-white">Help</a></li>
+  </ul>
+</div>
+
+<div class="col-md-3">
+  <h6>Newsletter</h6>
+  <form>
+    <input type="email" class="form-control mb-2" placeholder="Your Email">
+    <button class="btn btn-primary w-100">Subscribe</button>
+  </form>
+</div>
+
+</div>
+
+<hr>
+<p class="text-center">© 2026 AuctionServices</p>
+<button onclick="window.scrollTo(0,0)" class="btn btn-primary position-fixed bottom-0 end-0 m-4">
+↑
+</button>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

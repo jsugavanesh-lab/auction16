@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction Services | Creative Marketplace</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="shadow-sm sticky-top bg-white">
+<nav class="navbar navbar-expand-lg container">
+  <a class="navbar-brand fw-bold text-primary" href="index.html">
+    <i class="bi bi-hammer"></i> AuctionServices
+  </a>
+
+  <button class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+      <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="ms-3">
+      <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Signup</a>
+      <button id="themeToggle" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-moon"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<main>
+
+<section class="hero-section text-white py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Discover Unique Treasures</h1>
+        <p class="lead mb-4">
+          Join our creative marketplace where artists, collectors, and enthusiasts come together 
+          to buy and sell extraordinary items through exciting auctions.
+        </p>
+        <div class="d-flex gap-3">
+          <a href="services.html" class="btn btn-light btn-lg">Start Bidding</a>
+          <a href="register.html" class="btn btn-outline-light btn-lg">Become a Seller</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://picsum.photos/seed/creative/600/400.jpg" class="img-fluid rounded shadow" alt="Creative Marketplace">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIVE AUCTIONS ================= -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold">Live Auctions Happening Now</h2>
+      <p class="lead">Don't miss out on these active listings</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card auction-card h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/seed/art1/400/300.jpg" class="card-img-top" alt="Artwork">
+            <span class="position-absolute top-0 end-0 m-2 badge bg-danger">
+              <i class="bi bi-circle-fill"></i> LIVE
+            </span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Abstract Modern Art</h5>
+            <p class="text-muted small">By Artist Maria Chen</p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="h4 text-primary">$2,450</span>
+              <span class="badge bg-success">18 Bids</span>
+            </div>
+            <div class="timer mb-3 text-danger">Ends in 2h 45m</div>
+            <button class="btn btn-primary w-100" onclick="placeBid('art1', 2450)">
+              <i class="bi bi-gavel"></i> Place Bid
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card auction-card h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/seed/vintage1/400/300.jpg" class="card-img-top" alt="Vintage">
+            <span class="position-absolute top-0 end-0 m-2 badge bg-danger">
+              <i class="bi bi-circle-fill"></i> LIVE
+            </span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Vintage Jewelry Set</h5>
+            <p class="text-muted small">1920s Era Collection</p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="h4 text-primary">$1,800</span>
+              <span class="badge bg-success">12 Bids</span>
+            </div>
+            <div class="timer mb-3 text-danger">Ends in 5h 20m</div>
+            <button class="btn btn-primary w-100" onclick="placeBid('jewelry1', 1800)">
+              <i class="bi bi-gavel"></i> Place Bid
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card auction-card h-100">
+          <div class="position-relative">
+            <img src="https://picsum.photos/seed/collectible1/400/300.jpg" class="card-img-top" alt="Collectible">
+            <span class="position-absolute top-0 end-0 m-2 badge bg-danger">
+              <i class="bi bi-circle-fill"></i> LIVE
+            </span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Rare Comic Book</h5>
+            <p class="text-muted small">First Edition - Mint Condition</p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="h4 text-primary">$3,200</span>
+              <span class="badge bg-success">25 Bids</span>
+            </div>
+            <div class="timer mb-3 text-danger">Ends in 1h 15m</div>
+            <button class="btn btn-primary w-100" onclick="placeBid('comic1', 3200)">
+              <i class="bi bi-gavel"></i> Place Bid
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold">Browse Categories</h2>
+      <p class="lead">Find exactly what you're looking for</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card text-center h-100 category-card">
+          <div class="card-body">
+            <i class="bi bi-palette fs-1 text-primary mb-3"></i>
+            <h5>Art & Design</h5>
+            <p class="text-muted">Paintings, sculptures, digital art</p>
+            <small class="text-primary">234 items</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-center h-100 category-card">
+          <div class="card-body">
+            <i class="bi bi-gem fs-1 text-primary mb-3"></i>
+            <h5>Jewelry</h5>
+            <p class="text-muted">Fine jewelry, vintage pieces</p>
+            <small class="text-primary">189 items</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-center h-100 category-card">
+          <div class="card-body">
+            <i class="bi bi-book fs-1 text-primary mb-3"></i>
+            <h5>Collectibles</h5>
+            <p class="text-muted">Comics, stamps, rare items</p>
+            <small class="text-primary">412 items</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card text-center h-100 category-card">
+          <div class="card-body">
+            <i class="bi bi-camera fs-1 text-primary mb-3"></i>
+            <h5>Vintage</h5>
+            <p class="text-muted">Cameras, electronics, furniture</p>
+            <small class="text-primary">567 items</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold">How It Works</h2>
+      <p class="lead">Simple steps to start buying and selling</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 text-center mb-4">
+        <div class="feature-card">
+          <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+            <i class="bi bi-person-plus fs-2"></i>
+          </div>
+          <h5>1. Sign Up</h5>
+          <p>Create your free account in seconds. Verify your email and you're ready to start.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 text-center mb-4">
+        <div class="feature-card">
+          <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+            <i class="bi bi-search fs-2"></i>
+          </div>
+          <h5>2. Browse & Bid</h5>
+          <p>Explore thousands of items. Place bids on items you love with our secure system.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 text-center mb-4">
+        <div class="feature-card">
+          <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+            <i class="bi bi-trophy fs-2"></i>
+          </div>
+          <h5>3. Win & Enjoy</h5>
+          <p>Win auctions and receive your items. Leave reviews to help build our community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELLER SPOTLIGHT ================= -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold">Featured Sellers</h2>
+      <p class="lead">Meet our trusted community members</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card text-center">
+          <img src="https://picsum.photos/seed/seller1/150/150.jpg" class="rounded-circle mx-auto mt-3" alt="Seller">
+          <div class="card-body">
+            <h5>Artisan Gallery</h5>
+            <p class="text-muted">Specializing in contemporary art</p>
+            <div class="d-flex justify-content-center align-items-center mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <span class="ms-2">5.0</span>
+            </div>
+            <small class="text-muted">234 items sold</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card text-center">
+          <img src="https://picsum.photos/seed/seller2/150/150.jpg" class="rounded-circle mx-auto mt-3" alt="Seller">
+          <div class="card-body">
+            <h5>Vintage Finds</h5>
+            <p class="text-muted">Curated vintage collections</p>
+            <div class="d-flex justify-content-center align-items-center mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <span class="ms-2">4.8</span>
+            </div>
+            <small class="text-muted">189 items sold</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card text-center">
+          <img src="https://picsum.photos/seed/seller3/150/150.jpg" class="rounded-circle mx-auto mt-3" alt="Seller">
+          <div class="card-body">
+            <h5>Collector's Corner</h5>
+            <p class="text-muted">Rare collectibles & memorabilia</p>
+            <div class="d-flex justify-content-center align-items-center mb-2">
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <span class="ms-2">4.9</span>
+            </div>
+            <small class="text-muted">412 items sold</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-primary">50K+</h2>
+        <p class="lead">Active Members</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-primary">10K+</h2>
+        <p class="lead">Items Listed</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-primary">$2M+</h2>
+        <p class="lead">Total Sales</p>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h2 class="display-4 fw-bold text-primary">99%</h2>
+        <p class="lead">Happy Customers</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="bg-primary text-white py-5">
+  <div class="container text-center">
+    <h2 class="display-5 fw-bold mb-4">Ready to Start Your Auction Journey?</h2>
+    <p class="lead mb-4">Join thousands of satisfied buyers and sellers in our marketplace</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="register.html" class="btn btn-light btn-lg">Join Now</a>
+      <a href="services.html" class="btn btn-outline-light btn-lg">Explore Auctions</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white pt-5">
+<div class="container">
+<div class="row">
+
+<div class="col-md-3">
+  <h5>AuctionServices</h5>
+  <p>Creative Auction Marketplace</p>
+  <i class="bi bi-facebook"></i>
+  <i class="bi bi-twitter"></i>
+</div>
+
+<div class="col-md-3">
+  <h6>Company</h6>
+  <ul class="list-unstyled">
+    <li><a href="about.html" class="text-white">About</a></li>
+    <li><a href="pricing.html" class="text-white">Pricing</a></li>
+  </ul>
+</div>
+
+<div class="col-md-3">
+  <h6>Support</h6>
+  <ul class="list-unstyled">
+    <li><a href="contact.html" class="text-white">Contact</a></li>
+    <li><a href="404.html" class="text-white">Help</a></li>
+  </ul>
+</div>
+
+<div class="col-md-3">
+  <h6>Newsletter</h6>
+  <form>
+    <input type="email" class="form-control mb-2" placeholder="Your Email">
+    <button class="btn btn-primary w-100">Subscribe</button>
+  </form>
+</div>
+
+</div>
+
+<hr>
+<p class="text-center">© 2026 AuctionServices</p>
+<button onclick="window.scrollTo(0,0)" class="btn btn-primary position-fixed bottom-0 end-0 m-4">
+↑
+</button>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="d-flex">
+
+<!-- Sidebar -->
+<div class="dashboard-sidebar text-white p-3" style="width:250px;">
+  <h4 class="mb-4"><i class="bi bi-hammer"></i> AuctionServices</h4>
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a class="nav-link text-white active" href="#analytics">
+        <i class="bi bi-graph-up"></i> Analytics
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#users">
+        <i class="bi bi-people"></i> Users
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#orders">
+        <i class="bi bi-bag-check"></i> Orders
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#messages">
+        <i class="bi bi-envelope"></i> Messages
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#auctions">
+        <i class="bi bi-gavel"></i> Auctions
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#vendors">
+        <i class="bi bi-shop"></i> Vendors
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link text-white" href="#settings">
+        <i class="bi bi-gear"></i> Settings
+      </a>
+    </li>
+  </ul>
+</div>
+
+<!-- Content -->
+<div class="dashboard-content w-100">
+  <div class="p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Dashboard Overview</h2>
+      <button class="btn btn-primary">
+        <i class="bi bi-download"></i> Export Report
+      </button>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="stats-card text-center">
+          <i class="bi bi-people fs-1 text-primary mb-3"></i>
+          <h3>1,234</h3>
+          <p class="text-muted">Total Users</p>
+          <small class="text-success"><i class="bi bi-arrow-up"></i> 12% this month</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card text-center">
+          <i class="bi bi-gavel fs-1 text-warning mb-3"></i>
+          <h3>456</h3>
+          <p class="text-muted">Active Auctions</p>
+          <small class="text-success"><i class="bi bi-arrow-up"></i> 8% this week</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card text-center">
+          <i class="bi bi-bag-check fs-1 text-success mb-3"></i>
+          <h3>789</h3>
+          <p class="text-muted">Completed Orders</p>
+          <small class="text-danger"><i class="bi bi-arrow-down"></i> 3% this week</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card text-center">
+          <i class="bi bi-currency-dollar fs-1 text-info mb-3"></i>
+          <h3>$45,678</h3>
+          <p class="text-muted">Total Revenue</p>
+          <small class="text-success"><i class="bi bi-arrow-up"></i> 15% this month</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <div class="stats-card">
+          <h5>Revenue Overview</h5>
+          <canvas id="revenueChart" height="100"></canvas>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stats-card">
+          <h5>Auction Categories</h5>
+          <canvas id="categoryChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="row">
+      <div class="col-md-6">
+        <div class="stats-card">
+          <h5>Recent Auctions</h5>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Seller</th>
+                  <th>Current Bid</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vintage Camera</td>
+                  <td>John Doe</td>
+                  <td>$450</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                <tr>
+                  <td>Antique Watch</td>
+                  <td>Jane Smith</td>
+                  <td>$1,200</td>
+                  <td><span class="badge bg-warning">Ending Soon</span></td>
+                </tr>
+                <tr>
+                  <td>Modern Art</td>
+                  <td>Bob Wilson</td>
+                  <td>$3,500</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="stats-card">
+          <h5>Recent Users</h5>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Alice Johnson</td>
+                  <td>alice@email.com</td>
+                  <td>Buyer</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                <tr>
+                  <td>Mike Brown</td>
+                  <td>mike@email.com</td>
+                  <td>Vendor</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                <tr>
+                  <td>Sarah Davis</td>
+                  <td>sarah@email.com</td>
+                  <td>Buyer</td>
+                  <td><span class="badge bg-warning">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>
